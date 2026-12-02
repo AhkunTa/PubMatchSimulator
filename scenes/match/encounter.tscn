@@ -1,375 +1,280 @@
-[gd_scene format=3 uid="uid://t2m7giey3g0p"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://css24rk0kiccn" path="res://scenes/match/encounter.gd" id="1_encounter"]
-[ext_resource type="Texture2D" path="res://assets/ui/chibi_pixel/backgrounds/event-trigger-background.png" id="2_background"]
-
-[sub_resource type="StyleBoxFlat" id="PanelDark"]
-bg_color = Color(0.06, 0.07, 0.09, 0.88)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.18, 0.22, 0.24, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 16.0
-content_margin_bottom = 16.0
-
-[sub_resource type="StyleBoxFlat" id="PanelAccent"]
-bg_color = Color(0.05, 0.06, 0.08, 0.9)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.45, 0.95, 0.6, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 16.0
-content_margin_bottom = 16.0
-
-[sub_resource type="StyleBoxFlat" id="CardButton"]
-bg_color = Color(0.12, 0.12, 0.14, 0.96)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.82, 0.68, 0.32, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-content_margin_left = 12.0
-content_margin_top = 10.0
-content_margin_right = 12.0
-content_margin_bottom = 10.0
-
-[sub_resource type="StyleBoxFlat" id="CardButtonSelected"]
-bg_color = Color(0.2, 0.28, 0.2, 0.98)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.48, 0.96, 0.56, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-content_margin_left = 12.0
-content_margin_top = 10.0
-content_margin_right = 12.0
-content_margin_bottom = 10.0
-
-[sub_resource type="StyleBoxFlat" id="ResolveButtonStyle"]
-bg_color = Color(0.84, 0.63, 0.16, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.98, 0.84, 0.34, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-content_margin_left = 12.0
-content_margin_top = 10.0
-content_margin_right = 12.0
-content_margin_bottom = 10.0
+[ext_resource type="Script" path="res://scenes/match/encounter.gd" id="script"]
+[ext_resource type="Theme" path="res://scenes/ui/game_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/ui/chibi_pixel/backgrounds/battle-background.png" id="bg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/field_actor.tscn" id="actor"]
+[ext_resource type="PackedScene" path="res://scenes/ui/results_panel.tscn" id="results"]
 
 [node name="Encounter" type="Control"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_encounter")
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme = ExtResource("theme")
+script = ExtResource("script")
+texture_filter = 1
 
-[node name="PixelBackground" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Background" type="TextureRect" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
 mouse_filter = 2
-z_index = -20
-texture = ExtResource("2_background")
 expand_mode = 1
 stretch_mode = 6
+texture = ExtResource("bg")
 
-[node name="ReadableOverlay" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Header" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 118
+color = Color(0.055, 0.05, 0.06, 0.94)
 mouse_filter = 2
-z_index = -19
-color = Color(0.03, 0.025, 0.035, 0.42)
 
-[node name="RootMargin" type="MarginContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 18
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 18
+[node name="Rule" type="ColorRect" parent="Header"]
+anchor_left = 0
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = -4
+offset_right = 0
+offset_bottom = 0
+color = Color(0.78, 0.57, 0.29, 1)
+mouse_filter = 2
 
-[node name="RootColumn" type="VBoxContainer" parent="RootMargin"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="TopBar" type="PanelContainer" parent="RootMargin/RootColumn"]
-custom_minimum_size = Vector2(0, 96)
-layout_mode = 2
-theme_override_styles/panel = SubResource("PanelDark")
-
-[node name="TopRow" type="HBoxContainer" parent="RootMargin/RootColumn/TopBar"]
-layout_mode = 2
-theme_override_constants/separation = 18
-
-[node name="TitleBox" type="VBoxContainer" parent="RootMargin/RootColumn/TopBar/TopRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="TitleLabel" type="Label" parent="RootMargin/RootColumn/TopBar/TopRow/TitleBox"]
+[node name="TitleLabel" type="Label" parent="Header"]
+vertical_alignment = 1
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
-theme_override_font_sizes/font_size = 36
-text = "遭遇事件"
+theme_override_font_sizes/font_size = 44
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = 56
+offset_top = 0
+offset_right = 0
+offset_bottom = -2
 
-[node name="NodeInfoLabel" type="Label" parent="RootMargin/RootColumn/TopBar/TopRow/TitleBox"]
+[node name="StatsLabel" type="Label" parent="Header"]
+vertical_alignment = 1
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.82, 0.84, 1)
-theme_override_font_sizes/font_size = 18
-text = "节点信息"
-
-[node name="StatsLabel" type="Label" parent="RootMargin/RootColumn/TopBar/TopRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(520, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.95, 0.85, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 31
+anchor_left = 0.52
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = -56
+offset_bottom = -2
 horizontal_alignment = 2
+theme_override_colors/font_color = Color(1, 0.83, 0.44, 1)
+
+[node name="NodeInfoLabel" type="Label" parent="."]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 27
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 58
+offset_top = 125
+offset_right = -58
+offset_bottom = 173
+
+[node name="Ally0" parent="." instance=ExtResource("actor")]
+anchor_left = 0.21
+anchor_top = 0.58
+anchor_right = 0.21
+anchor_bottom = 0.58
+offset_left = -103
+offset_top = -300
+offset_right = 102
+offset_bottom = 22
+
+[node name="Ally1" parent="." instance=ExtResource("actor")]
+anchor_left = 0.315
+anchor_top = 0.66
+anchor_right = 0.315
+anchor_bottom = 0.66
+offset_left = -103
+offset_top = -300
+offset_right = 102
+offset_bottom = 22
+
+[node name="Ally2" parent="." instance=ExtResource("actor")]
+anchor_left = 0.425
+anchor_top = 0.55
+anchor_right = 0.425
+anchor_bottom = 0.55
+offset_left = -103
+offset_top = -300
+offset_right = 102
+offset_bottom = 22
+
+[node name="Enemy0" parent="." instance=ExtResource("actor")]
+anchor_left = 0.58
+anchor_top = 0.57
+anchor_right = 0.58
+anchor_bottom = 0.57
+offset_left = -103
+offset_top = -300
+offset_right = 102
+offset_bottom = 22
+
+[node name="Enemy1" parent="." instance=ExtResource("actor")]
+anchor_left = 0.69
+anchor_top = 0.63
+anchor_right = 0.69
+anchor_bottom = 0.63
+offset_left = -103
+offset_top = -300
+offset_right = 102
+offset_bottom = 22
+
+[node name="Enemy2" parent="." instance=ExtResource("actor")]
+anchor_left = 0.80
+anchor_top = 0.50
+anchor_right = 0.80
+anchor_bottom = 0.50
+offset_left = -103
+offset_top = -300
+offset_right = 102
+offset_bottom = 22
+
+[node name="Cargo" type="TextureRect" parent="."]
+anchor_left = 0.72
+anchor_top = 0.56
+anchor_right = 0.72
+anchor_bottom = 0.56
+offset_left = -64
+offset_top = -64
+offset_right = 64
+offset_bottom = 64
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Dock" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_top = 0.765
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+color = Color(0.07, 0.065, 0.075, 0.97)
+mouse_filter = 2
+
+[node name="Rule" type="ColorRect" parent="Dock"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 4
+color = Color(0.7, 0.52, 0.30, 1)
+mouse_filter = 2
+
+[node name="Feedback" type="Label" parent="Dock"]
 vertical_alignment = 1
-text = "威胁 0 | 物资 0 | 热度 0"
-
-[node name="ContentRow" type="HBoxContainer" parent="RootMargin/RootColumn"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 16
-
-[node name="SquadPanel" type="PanelContainer" parent="RootMargin/RootColumn/ContentRow"]
-custom_minimum_size = Vector2(340, 0)
-layout_mode = 2
-theme_override_styles/panel = SubResource("PanelDark")
-
-[node name="SquadBox" type="VBoxContainer" parent="RootMargin/RootColumn/ContentRow/SquadPanel"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="SquadHeading" type="Label" parent="RootMargin/RootColumn/ContentRow/SquadPanel/SquadBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.95, 0.85, 1)
-theme_override_font_sizes/font_size = 28
-text = "小队"
-
-[node name="PlayerLabel" type="RichTextLabel" parent="RootMargin/RootColumn/ContentRow/SquadPanel/SquadBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 118)
-layout_mode = 2
-theme_override_colors/default_color = Color(0.98, 0.95, 0.85, 1)
-theme_override_font_sizes/normal_font_size = 19
-bbcode_enabled = true
-fit_content = true
-scroll_active = false
+theme_override_font_sizes/font_size = 27
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 54
+offset_top = 8
+offset_right = -54
+offset_bottom = 58
+horizontal_alignment = 1
 
-[node name="Ally1Label" type="RichTextLabel" parent="RootMargin/RootColumn/ContentRow/SquadPanel/SquadBox"]
+[node name="Actions" type="HBoxContainer" parent="Dock"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 68
+offset_top = 66
+offset_right = -68
+offset_bottom = -25
+alignment = 1
+theme_override_constants/separation = 26
+
+[node name="Action0" type="Button" parent="Dock/Actions"]
+custom_minimum_size = Vector2(330, 110)
+icon_alignment = 0
+alignment = 1
+theme_override_constants/icon_max_width = 108
+theme_override_constants/h_separation = 18
+theme_override_font_sizes/font_size = 34
+expand_icon = true
+
+[node name="Action1" type="Button" parent="Dock/Actions"]
+custom_minimum_size = Vector2(330, 110)
+icon_alignment = 0
+alignment = 1
+theme_override_constants/icon_max_width = 108
+theme_override_constants/h_separation = 18
+theme_override_font_sizes/font_size = 34
+expand_icon = true
+
+[node name="Action2" type="Button" parent="Dock/Actions"]
+custom_minimum_size = Vector2(330, 110)
+icon_alignment = 0
+alignment = 1
+theme_override_constants/icon_max_width = 108
+theme_override_constants/h_separation = 18
+theme_override_font_sizes/font_size = 34
+expand_icon = true
+
+[node name="Action3" type="Button" parent="Dock/Actions"]
+custom_minimum_size = Vector2(330, 110)
+icon_alignment = 0
+alignment = 1
+theme_override_constants/icon_max_width = 108
+theme_override_constants/h_separation = 18
+theme_override_font_sizes/font_size = 34
+expand_icon = true
+
+[node name="ContinueButton" type="Button" parent="Dock"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190
+offset_top = -9
+offset_right = 190
+offset_bottom = 71
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 118)
-layout_mode = 2
-theme_override_colors/default_color = Color(0.92, 0.95, 0.98, 1)
-theme_override_font_sizes/normal_font_size = 19
-bbcode_enabled = true
-fit_content = true
-scroll_active = false
+theme_override_font_sizes/font_size = 32
 
-[node name="Ally2Label" type="RichTextLabel" parent="RootMargin/RootColumn/ContentRow/SquadPanel/SquadBox"]
+[node name="ResultsPanel" parent="." instance=ExtResource("results")]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 118)
-layout_mode = 2
-theme_override_colors/default_color = Color(0.92, 0.98, 0.92, 1)
-theme_override_font_sizes/normal_font_size = 19
-bbcode_enabled = true
-fit_content = true
-scroll_active = false
-
-[node name="MainPanel" type="PanelContainer" parent="RootMargin/RootColumn/ContentRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_styles/panel = SubResource("PanelAccent")
-
-[node name="MainBox" type="VBoxContainer" parent="RootMargin/RootColumn/ContentRow/MainPanel"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="SceneTextLabel" type="RichTextLabel" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 170)
-layout_mode = 2
-theme_override_colors/default_color = Color(0.98, 0.93, 0.82, 1)
-theme_override_font_sizes/normal_font_size = 24
-bbcode_enabled = true
-fit_content = true
-scroll_active = false
-
-[node name="IntentPanel" type="PanelContainer" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox"]
-custom_minimum_size = Vector2(0, 170)
-layout_mode = 2
-theme_override_styles/panel = SubResource("PanelDark")
-
-[node name="IntentBox" type="VBoxContainer" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox/IntentPanel"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="IntentHeading" type="Label" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox/IntentPanel/IntentBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.94, 0.77, 0.3, 1)
-theme_override_font_sizes/font_size = 22
-text = "队友意图"
-
-[node name="Intent1Label" type="Label" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox/IntentPanel/IntentBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92, 0.95, 0.98, 1)
-theme_override_font_sizes/font_size = 20
-autowrap_mode = 3
-text = "意图 1"
-
-[node name="Intent2Label" type="Label" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox/IntentPanel/IntentBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92, 0.98, 0.92, 1)
-theme_override_font_sizes/font_size = 20
-autowrap_mode = 3
-text = "意图 2"
-
-[node name="CardRow" type="HBoxContainer" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 12
-
-[node name="CardButton1" type="Button" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox/CardRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 190)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("CardButton")
-theme_override_styles/hover = SubResource("CardButtonSelected")
-theme_override_styles/pressed = SubResource("CardButtonSelected")
-text = "卡牌 1"
-
-[node name="CardButton2" type="Button" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox/CardRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 190)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("CardButton")
-theme_override_styles/hover = SubResource("CardButtonSelected")
-theme_override_styles/pressed = SubResource("CardButtonSelected")
-text = "卡牌 2"
-
-[node name="CardButton3" type="Button" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox/CardRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 190)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("CardButton")
-theme_override_styles/hover = SubResource("CardButtonSelected")
-theme_override_styles/pressed = SubResource("CardButtonSelected")
-text = "卡牌 3"
-
-[node name="ActionRow" type="HBoxContainer" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="ShoutOption" type="OptionButton" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox/ActionRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(360, 64)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-
-[node name="SelectedCardLabel" type="Label" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox/ActionRow"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.98, 0.95, 0.85, 1)
-theme_override_font_sizes/font_size = 21
-vertical_alignment = 1
-autowrap_mode = 3
-text = "选择一张牌"
-
-[node name="ResolveButton" type="Button" parent="RootMargin/RootColumn/ContentRow/MainPanel/MainBox/ActionRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(280, 64)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("ResolveButtonStyle")
-theme_override_styles/hover = SubResource("ResolveButtonStyle")
-theme_override_styles/pressed = SubResource("ResolveButtonStyle")
-text = "结算"
-
-[node name="ResultPanel" type="PanelContainer" parent="RootMargin/RootColumn/ContentRow"]
-custom_minimum_size = Vector2(420, 0)
-layout_mode = 2
-theme_override_styles/panel = SubResource("PanelDark")
-
-[node name="ResultBox" type="VBoxContainer" parent="RootMargin/RootColumn/ContentRow/ResultPanel"]
-layout_mode = 2
-theme_override_constants/separation = 14
-
-[node name="ResultHeading" type="Label" parent="RootMargin/RootColumn/ContentRow/ResultPanel/ResultBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.95, 0.85, 1)
-theme_override_font_sizes/font_size = 28
-text = "结算"
-
-[node name="ResultLogLabel" type="RichTextLabel" parent="RootMargin/RootColumn/ContentRow/ResultPanel/ResultBox"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/default_color = Color(0.92, 0.92, 0.87, 1)
-theme_override_font_sizes/normal_font_size = 20
-bbcode_enabled = true
-fit_content = false
-scroll_active = true
-text = "选择一张牌来结算本次事件。"
-
-[node name="ContinueButton" type="Button" parent="RootMargin/RootColumn/ContentRow/ResultPanel/ResultBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 66)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("ResolveButtonStyle")
-theme_override_styles/hover = SubResource("ResolveButtonStyle")
-theme_override_styles/pressed = SubResource("ResolveButtonStyle")
-text = "返回路线"

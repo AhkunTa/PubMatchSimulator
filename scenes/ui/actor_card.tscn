@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/actor_card.gd" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+bg_color = Color(0.04, 0.06, 0.08, 0.95)
+border_color = Color(0.26, 0.40, 0.38, 1)
+border_width_left = 1
+content_margin_left = 14.0
+border_width_top = 1
+content_margin_top = 14.0
+border_width_right = 1
+content_margin_right = 14.0
+border_width_bottom = 1
+content_margin_bottom = 14.0
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="ActorCard" type="PanelContainer"]
+custom_minimum_size = Vector2(270, 190)
+script = ExtResource("script")
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ActorName" type="Label" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "队员"
+theme_override_font_sizes/font_size = 26
+
+[node name="ActorRole" type="Label" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "人格"
+theme_override_font_sizes/font_size = 17
+
+[node name="Health" type="ProgressBar" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 10)
+show_percentage = false
+value = 80
+
+[node name="ActorStats" type="Label" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "生命 80   压力 20\n物资 30   负重 10\n信任 60   撤退 0"
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="ActorStatus" type="Label" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "同行 · 中排"
+theme_override_font_sizes/font_size = 18

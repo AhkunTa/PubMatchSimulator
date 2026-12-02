@@ -1,0 +1,40 @@
+[gd_scene format=3]
+[ext_resource type="Shader" path="res://scenes/ui/sheet_key.gdshader" id="shader"]
+[sub_resource type="ShaderMaterial" id="key"]
+shader = ExtResource("shader")
+[sub_resource type="StyleBoxEmpty" id="clear"]
+[sub_resource type="StyleBoxFlat" id="halo"]
+bg_color = Color(0.1, 0.07, 0.04, 0.6)
+border_color = Color(1, 0.82, 0.42, 1)
+border_width_bottom = 4
+[sub_resource type="StyleBoxFlat" id="tag"]
+bg_color = Color(0.10, 0.075, 0.05, 0.92)
+[node name="Marker" type="Button"]
+custom_minimum_size = Vector2(182, 130)
+theme_override_styles/normal = SubResource("clear")
+theme_override_styles/disabled = SubResource("clear")
+theme_override_styles/pressed = SubResource("halo")
+theme_override_styles/hover = SubResource("halo")
+mouse_default_cursor_shape = 2
+
+[node name="Icon" type="TextureRect" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35
+offset_right = 35
+offset_bottom = 78
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("key")
+
+[node name="Name" type="Label" parent="."]
+anchor_left = 0
+anchor_right = 1
+theme_override_styles/normal = SubResource("tag")
+offset_top = 78
+offset_bottom = 125
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+theme_override_constants/outline_size = 9
+mouse_filter = 2

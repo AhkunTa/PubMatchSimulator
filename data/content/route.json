@@ -1,0 +1,141 @@
+[
+  {
+    "id": "start",
+    "layer": 0,
+    "row": 0.5,
+    "event_id": "",
+    "outgoing": [
+      "n1a",
+      "n1b",
+      "n1c"
+    ]
+  },
+  {
+    "id": "n1a",
+    "layer": 1,
+    "row": 0.26,
+    "event_id": "warehouse",
+    "outgoing": [
+      "n2a",
+      "n2b"
+    ]
+  },
+  {
+    "id": "n1b",
+    "layer": 1,
+    "row": 0.5,
+    "event_id": "crossfire",
+    "outgoing": [
+      "n2b",
+      "n2c"
+    ]
+  },
+  {
+    "id": "n1c",
+    "layer": 1,
+    "row": 0.74,
+    "event_id": "rescue",
+    "outgoing": [
+      "n2c"
+    ]
+  },
+  {
+    "id": "n2a",
+    "layer": 2,
+    "row": 0.26,
+    "event_id": "warehouse",
+    "outgoing": [
+      "n3a",
+      "n3b"
+    ]
+  },
+  {
+    "id": "n2b",
+    "layer": 2,
+    "row": 0.5,
+    "event_id": "rescue",
+    "outgoing": [
+      "n3a",
+      "n3c",
+      "n3b"
+    ]
+  },
+  {
+    "id": "n2c",
+    "layer": 2,
+    "row": 0.74,
+    "event_id": "warehouse",
+    "outgoing": [
+      "n3c",
+      "n3b"
+    ]
+  },
+  {
+    "id": "n3a",
+    "layer": 3,
+    "row": 0.26,
+    "event_id": "crossfire",
+    "outgoing": [
+      "n4a"
+    ]
+  },
+  {
+    "id": "n3b",
+    "layer": 3,
+    "row": 0.5,
+    "event_id": "ferry",
+    "outgoing": []
+  },
+  {
+    "id": "n3c",
+    "layer": 3,
+    "row": 0.74,
+    "event_id": "rescue",
+    "outgoing": [
+      "n4b",
+      "n4c"
+    ]
+  },
+  {
+    "id": "n4a",
+    "layer": 4,
+    "row": 0.26,
+    "event_id": "vault",
+    "outgoing": [
+      "n5a"
+    ]
+  },
+  {
+    "id": "n4b",
+    "layer": 4,
+    "row": 0.5,
+    "event_id": "crossfire",
+    "outgoing": [
+      "n5a",
+      "n5b"
+    ]
+  },
+  {
+    "id": "n4c",
+    "layer": 4,
+    "row": 0.74,
+    "event_id": "vault",
+    "outgoing": [
+      "n5b"
+    ]
+  },
+  {
+    "id": "n5a",
+    "layer": 5,
+    "row": 0.4,
+    "event_id": "extraction",
+    "outgoing": []
+  },
+  {
+    "id": "n5b",
+    "layer": 5,
+    "row": 0.65,
+    "event_id": "ferry",
+    "outgoing": []
+  }
+]

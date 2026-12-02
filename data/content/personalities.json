@@ -1,0 +1,38 @@
+[
+  {
+    "id": "greedy",
+    "trust": 42,
+    "stress": 25,
+    "traits": [
+      "greedy"
+    ],
+    "bias": {
+      "solo_loot": 32,
+      "steal": 20
+    }
+  },
+  {
+    "id": "reckless",
+    "trust": 60,
+    "stress": 18,
+    "traits": [
+      "reckless"
+    ],
+    "bias": {
+      "follow": 28,
+      "retreat": -12
+    }
+  },
+  {
+    "id": "cautious",
+    "trust": 52,
+    "stress": 30,
+    "traits": [
+      "cautious"
+    ],
+    "bias": {
+      "hold": 16,
+      "retreat": 26
+    }
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "none",
+    "bias": {},
+    "name_key": "shout.none.name"
+  },
+  {
+    "id": "follow",
+    "bias": {
+      "follow": 10
+    },
+    "name_key": "shout.follow.name"
+  },
+  {
+    "id": "retreat",
+    "bias": {
+      "retreat": 12
+    },
+    "name_key": "shout.retreat.name"
+  },
+  {
+    "id": "rescue",
+    "bias": {
+      "rescue": 12
+    },
+    "name_key": "shout.rescue.name"
+  },
+  {
+    "id": "take_point",
+    "bias": {
+      "hold": 8,
+      "follow": 6
+    },
+    "name_key": "shout.take_point.name"
+  },
+  {
+    "id": "your_loot",
+    "bias": {
+      "solo_loot": 10,
+      "steal": -6
+    },
+    "name_key": "shout.your_loot.name"
+  },
+  {
+    "id": "cover",
+    "bias": {
+      "retreat": 8
+    },
+    "name_key": "shout.cover.name"
+  }
+]

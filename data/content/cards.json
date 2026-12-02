@@ -1,0 +1,295 @@
+[
+  {
+	"id": "attack_push",
+	"type": "attack",
+	"target": "enemy",
+	"positions": [
+	  "front",
+      "mid"
+	],
+	"effects": [
+	  [
+		"damage",
+		14
+	  ],
+	  [
+		"move",
+		1
+	  ]
+	],
+	"signals": [
+      "attack"
+	],
+	"name_key": "card.attack_push.name",
+	"summary_key": "card.attack_push.summary"
+  },
+  {
+	"id": "suppress_fire",
+	"type": "attack",
+	"target": "enemy",
+	"positions": [
+	  "front",
+	  "mid",
+      "back"
+	],
+	"effects": [
+	  [
+		"suppress",
+		18
+	  ],
+	  [
+		"stress",
+		4
+	  ]
+	],
+	"signals": [
+      "attack"
+	],
+	"name_key": "card.suppress_fire.name",
+	"summary_key": "card.suppress_fire.summary"
+  },
+  {
+	"id": "focus_target",
+	"type": "attack",
+	"target": "enemy",
+	"positions": [
+	  "front",
+	  "mid",
+      "back"
+	],
+	"effects": [
+	  [
+		"damage",
+		10
+	  ]
+	],
+	"signals": [
+      "attack"
+	],
+	"name_key": "card.focus_target.name",
+	"summary_key": "card.focus_target.summary"
+  },
+  {
+	"id": "close_swap",
+	"type": "attack",
+	"target": "enemy",
+	"positions": [
+	  "mid",
+      "back"
+	],
+	"effects": [
+	  [
+		"move",
+		1
+	  ],
+	  [
+		"close_damage",
+		12
+	  ]
+	],
+	"signals": [
+      "attack"
+	],
+	"name_key": "card.close_swap.name",
+	"summary_key": "card.close_swap.summary"
+  },
+  {
+	"id": "hold_ground",
+	"type": "hold",
+	"target": "self",
+	"positions": [
+	  "front",
+	  "mid",
+	  "back",
+	  "solo",
+      "disengaging"
+	],
+	"effects": [
+	  [
+		"guard",
+		12
+	  ],
+	  [
+		"stress",
+		-8
+	  ]
+	],
+	"signals": [
+      "hold"
+	],
+	"name_key": "card.hold_ground.name",
+	"summary_key": "card.hold_ground.summary"
+  },
+  {
+	"id": "fallback",
+	"type": "retreat",
+	"target": "self",
+	"positions": [
+	  "front",
+	  "mid",
+	  "back",
+	  "solo",
+      "disengaging"
+	],
+	"effects": [
+	  [
+		"move",
+		-1
+	  ],
+	  [
+		"escape",
+		12
+	  ]
+	],
+	"signals": [
+      "retreat"
+	],
+	"name_key": "card.fallback.name",
+	"summary_key": "card.fallback.summary"
+  },
+  {
+	"id": "rear_guard",
+	"type": "cover",
+	"target": "ally",
+	"positions": [
+	  "front",
+	  "mid",
+      "back"
+	],
+	"effects": [
+	  [
+		"guard",
+		8
+	  ],
+	  [
+		"cover",
+		18
+	  ],
+	  [
+		"stress",
+		5
+	  ]
+	],
+	"signals": [
+      "cover"
+	],
+	"name_key": "card.rear_guard.name",
+	"summary_key": "card.rear_guard.summary"
+  },
+  {
+	"id": "scramble_loot",
+	"type": "loot",
+	"target": "loot",
+	"positions": [
+	  "mid",
+	  "back",
+      "solo"
+	],
+	"effects": [
+	  [
+		"loot",
+		30
+	  ]
+	],
+	"signals": [
+      "loot"
+	],
+	"name_key": "card.scramble_loot.name",
+	"summary_key": "card.scramble_loot.summary"
+  },
+  {
+	"id": "steal_bag",
+	"type": "steal",
+	"target": "victim",
+	"positions": [
+	  "front",
+	  "mid",
+      "solo"
+	],
+	"effects": [
+	  [
+		"steal",
+		35
+	  ]
+	],
+	"signals": [
+      "steal"
+	],
+	"name_key": "card.steal_bag.name",
+	"summary_key": "card.steal_bag.summary"
+  },
+  {
+	"id": "drop_load",
+	"type": "retreat",
+	"target": "self",
+	"positions": [
+	  "front",
+	  "mid",
+	  "back",
+	  "solo",
+      "disengaging"
+	],
+	"effects": [
+	  [
+		"drop",
+		30
+	  ],
+	  [
+		"escape",
+		16
+	  ]
+	],
+	"signals": [
+      "retreat"
+	],
+	"name_key": "card.drop_load.name",
+	"summary_key": "card.drop_load.summary"
+  },
+  {
+	"id": "follow_me",
+	"type": "attack",
+	"target": "self",
+	"positions": [
+	  "front",
+      "mid"
+	],
+	"effects": [
+	  [
+		"move",
+		1
+	  ],
+	  [
+		"guard",
+		4
+	  ]
+	],
+	"signals": [
+      "attack"
+	],
+	"name_key": "card.follow_me.name",
+	"summary_key": "card.follow_me.summary"
+  },
+  {
+	"id": "escape_first",
+	"type": "retreat",
+	"target": "self",
+	"positions": [
+	  "front",
+	  "mid",
+	  "back",
+	  "solo",
+      "disengaging"
+	],
+	"effects": [
+	  [
+		"escape",
+		8
+	  ]
+	],
+	"signals": [
+      "retreat"
+	],
+	"name_key": "card.escape_first.name",
+	"summary_key": "card.escape_first.summary"
+  }
+]

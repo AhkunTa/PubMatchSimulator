@@ -1,272 +1,128 @@
 extends Control
 
-const ROUTE_SCENE := "res://scenes/match/route_map.tscn"
-
-var selected_card_id: String = ""
-var shout_ids: Array[String] = []
-var card_buttons: Array[Button] = []
-
-@onready var title_label: Label = %TitleLabel
-@onready var node_info_label: Label = %NodeInfoLabel
-@onready var stats_label: Label = %StatsLabel
-@onready var scene_text_label: RichTextLabel = %SceneTextLabel
-@onready var player_label: RichTextLabel = %PlayerLabel
-@onready var ally_1_label: RichTextLabel = %Ally1Label
-@onready var ally_2_label: RichTextLabel = %Ally2Label
-@onready var intent_1_label: Label = %Intent1Label
-@onready var intent_2_label: Label = %Intent2Label
-@onready var card_button_1: Button = %CardButton1
-@onready var card_button_2: Button = %CardButton2
-@onready var card_button_3: Button = %CardButton3
-@onready var shout_option: OptionButton = %ShoutOption
-@onready var selected_card_label: Label = %SelectedCardLabel
-@onready var resolve_button: Button = %ResolveButton
-@onready var result_log_label: RichTextLabel = %ResultLogLabel
-@onready var continue_button: Button = %ContinueButton
-
+const ROUTE_SCENE: String = "res://scenes/match/route_map.tscn"
+const EVENT_BACKDROP: Texture2D = preload("res://assets/ui/chibi_pixel/backgrounds/event-trigger-background.png")
+var choices: Array[Dictionary] = []
+var animating: bool = false
+var boarding: bool = false
 
 func _ready() -> void:
-	card_buttons = [card_button_1, card_button_2, card_button_3]
-	RunState.prepare_encounter_hand()
-	_bind_actions()
-	_apply_static_i18n()
-	_populate_shouts()
-	_render_all()
-	if not RunState.encounter_hand.is_empty():
-		_select_card(String(RunState.encounter_hand[0].get("id", "")))
-
-
-func _bind_actions() -> void:
-	card_button_1.pressed.connect(func(): _select_card_by_index(0))
-	card_button_2.pressed.connect(func(): _select_card_by_index(1))
-	card_button_3.pressed.connect(func(): _select_card_by_index(2))
-	resolve_button.pressed.connect(_resolve_current_card)
-	continue_button.pressed.connect(func(): get_tree().change_scene_to_file(ROUTE_SCENE))
-	shout_option.item_selected.connect(func(_index: int): _render_intent_preview())
-
-
-func _apply_static_i18n() -> void:
-	(get_node("RootMargin/RootColumn/ContentRow/SquadPanel/SquadBox/SquadHeading") as Label).text = I18n.msg("ui.encounter.squad")
-	(get_node("RootMargin/RootColumn/ContentRow/MainPanel/MainBox/IntentPanel/IntentBox/IntentHeading") as Label).text = I18n.msg("ui.encounter.intent")
-	(get_node("RootMargin/RootColumn/ContentRow/ResultPanel/ResultBox/ResultHeading") as Label).text = I18n.msg("ui.encounter.result")
-	resolve_button.text = I18n.msg("ui.encounter.resolve")
-	continue_button.text = I18n.msg("ui.encounter.back")
-	selected_card_label.text = I18n.msg("ui.encounter.select_card")
-
-
-func _populate_shouts() -> void:
-	shout_option.clear()
-	shout_ids.clear()
-	for shout in EncounterResolver.get_shouts():
-		shout_ids.append(String(shout["id"]))
-		shout_option.add_item("%s - %s" % [
-			I18n.msg(String(shout["name_key"])),
-			I18n.msg(String(shout["summary_key"])),
-		])
-
-
-func _render_all() -> void:
-	_render_header()
-	_render_squad()
-	_render_cards()
-	_render_result()
-	_render_intent_preview()
-
-
-func _render_header() -> void:
-	var node: Dictionary = RunState.selected_node
-	title_label.text = I18n.msg(String(node.get("title_key", "ui.encounter.title_fallback")))
-	node_info_label.text = I18n.msgf("ui.encounter.node_info", [
-		_type_label(String(node.get("type", "Event"))),
-		_level_label(String(node.get("threat", "Mid"))),
-		_level_label(String(node.get("reward", "Mid"))),
-		_join_tags(node.get("tags", [])),
-	])
-	stats_label.text = I18n.msgf("ui.encounter.stats", [
-		int(RunState.run_stats["threat"]),
-		int(RunState.run_stats["cohesion"]),
-		int(RunState.run_stats["loot"]),
-		int(RunState.run_stats["accident_heat"]),
-	])
-	scene_text_label.text = I18n.msgf("ui.encounter.scene_prompt", [
-		I18n.msg(String(node.get("title_key", "ui.encounter.title_fallback"))),
-		_node_description(node),
-	])
-
-
-func _render_squad() -> void:
-	var labels: Array[RichTextLabel] = [player_label, ally_1_label, ally_2_label]
-	for i in range(mini(labels.size(), RunState.squad_members.size())):
-		var member: Dictionary = RunState.squad_members[i]
-		labels[i].text = I18n.msgf("ui.squad.role_line", [
-			_actor_name(member),
-			I18n.msg("ui.squad.you") if String(member["id"]) == "player" else "",
-			_actor_role(member),
-			int(member["hp"]),
-			int(member["bag"]),
-			int(member["trust"]),
-			int(member["greed"]),
-			int(member["caution"]),
-		])
-
-
-func _render_cards() -> void:
-	for i in range(card_buttons.size()):
-		var button: Button = card_buttons[i]
-		if i >= RunState.encounter_hand.size():
-			button.disabled = true
-			button.text = "-"
-			continue
-		var card: Dictionary = RunState.encounter_hand[i]
-		button.disabled = false
-		var marker: String = I18n.msg("ui.encounter.selected_marker") if String(card.get("id", "")) == selected_card_id else ""
-		button.text = I18n.msgf("ui.encounter.card_button", [
-			marker,
-			I18n.msg(String(card["name_key"])),
-			I18n.msg(String(card["type_key"])),
-			I18n.msg(String(card["summary_key"])),
-			I18n.msg(String(card["risk_key"])),
-		])
-
-
-func _render_intent_preview() -> void:
-	var preview: Dictionary = EncounterResolver.resolve_encounter(
-		RunState.selected_node,
-		RunState.squad_members,
-		RunState.run_stats,
-		selected_card_id,
-		_current_shout_id()
-	)
-	var intents: Array = preview.get("ai_intents", [])
-	intent_1_label.text = _intent_line(intents, 0)
-	intent_2_label.text = _intent_line(intents, 1)
-
-
-func _render_result() -> void:
-	if RunState.encounter_log.is_empty():
-		result_log_label.text = I18n.msg("ui.encounter.no_result")
+	if RunState.encounter.is_empty():
+		get_tree().change_scene_to_file.call_deferred(ROUTE_SCENE)
 		return
-	result_log_label.text = "\n".join(RunState.encounter_log)
+	if RunState.encounter.enemies.is_empty(): $Background.texture = EVENT_BACKDROP
+	for button: Button in $Dock/Actions.get_children():
+		button.pressed.connect(_play.bind(button.get_index()))
+	%ContinueButton.pressed.connect(_leave)
+	%ResultsPanel.restart_requested.connect(_restart.bind(-1))
+	%ResultsPanel.retry_requested.connect(_restart.bind(RunState.seed_value))
+	$Cargo.texture = PixelArt.map_icon("evac") if RunState.encounter.type == "evac" else PixelArt.region(PixelArt.MAP, Rect2(75, 644, 38, 31))
+	if RunState.encounter.type == "evac": $Background.modulate = Color(0.66, 0.81, 0.95)
+	var cutout := ShaderMaterial.new()
+	cutout.shader = preload("res://scenes/ui/sheet_key.gdshader")
+	$Cargo.material = cutout
+	_open_turn()
 
+func _render() -> void:
+	var state: Dictionary = RunState.encounter
+	%TitleLabel.text = I18n.msg("event.%s.name" % state.id)
+	%StatsLabel.text = GameText.contract_progress()
+	var progress: String = I18n.msgf("hud.stock", [state.loot_remaining])
+	if state.type == "evac": progress = I18n.msgf("hud.exit", [mini(100, int(state.actors[0].escape_progress))])
+	elif state.type == "battle": progress = I18n.msgf("hud.breach", [mini(100, int(state.objective))])
+	%NodeInfoLabel.text = I18n.msgf("hud.turn", [state.round, state.max_rounds, progress])
+	$Cargo.visible = state.enemies.is_empty() and state.type in ["search", "evac"]
+	var last: Dictionary = RunState.last_encounter_result
+	for i in range(3):
+		var actor: Dictionary = state.actors[i]
+		var bubble: String = ""
+		if i > 0:
+			bubble = I18n.msg("personality." + actor.personality) if last.is_empty() else I18n.msg("bubble." + last.intents[i - 1].action)
+		get_node("Ally%d" % i).display(actor, i, false, bubble, not last.is_empty() and animating)
+		var foe: Control = get_node("Enemy%d" % i)
+		foe.visible = i < state.enemies.size()
+		if foe.visible: foe.display(state.enemies[i], i, true, "", false)
+	%Feedback.text = I18n.msg("hud.your_move") if last.is_empty() else I18n.msgf("hud.delta", [last.loot_change, last.health_change])
+	if boarding: %Feedback.text = I18n.msg("hud.boarding")
+	elif state.actors[0].is_down: %Feedback.text = I18n.msg("status.down")
+	if RunState.phase == "node_result":
+		%Feedback.text = I18n.msg("result." + state.result) + "   ·   " + %Feedback.text
+	%ContinueButton.visible = RunState.phase == "node_result"
+	%ContinueButton.disabled = animating
+	%ContinueButton.text = I18n.msg("hud.next")
+	_render_choices()
+	if RunState.phase == "results" and not animating: %ResultsPanel.display()
 
-func _select_card_by_index(index: int) -> void:
-	if index < 0 or index >= RunState.encounter_hand.size():
-		return
-	_select_card(String(RunState.encounter_hand[index].get("id", "")))
+func _render_choices() -> void:
+	choices.clear()
+	var state: Dictionary = RunState.encounter
+	if RunState.phase == "player_action":
+		if not state.actors[0].is_down:
+			if state.type != "evac": _add_choice(["scramble_loot", "scavenge"], "search")
+			_add_choice(["attack_push", "focus_target", "suppress_fire", "strike"], "attack")
+			if not _add_choice(["rescue"], "rescue"):
+				if state.type == "evac":
+					if state.actors[0].inventory_value > 0: _add_choice(["drop_load"], "exit")
+				elif not _add_choice(["steal_bag"], "steal"):
+					_add_choice(["hold_ground", "wait"], "guard")
+			_add_choice(["extract"] if state.type == "evac" else ["retreat"], "exit")
+	for button: Button in $Dock/Actions.get_children():
+		var i: int = button.get_index()
+		button.visible = i < choices.size()
+		button.disabled = animating
+		if button.visible:
+			var choice: Dictionary = choices[i]
+			button.icon = PixelArt.action_icon(choice.kind)
+			button.text = I18n.msg("move." + choice.id)
+			button.tooltip_text = I18n.msg(choice.summary)
 
+func _add_choice(options: Array, kind: String) -> bool:
+	for id in options:
+		var card: Dictionary = EncounterResolver.action_definition(id)
+		if card.has("name_key") and id not in RunState.encounter_hand: continue
+		if not EncounterResolver.can_play(card, RunState.encounter): continue
+		var targets: Array = EncounterResolver.targets(card, RunState.encounter)
+		var target: Dictionary = targets[0]
+		for candidate in targets:
+			if card.target == "enemy" and candidate.health < target.health: target = candidate
+			if card.target == "victim" and candidate.inventory_value > target.inventory_value: target = candidate
+		choices.append({"id": id, "kind": kind, "target": target.id, "summary": card.get("summary_key", "action." + id + ".description")})
+		return true
+	return false
 
-func _select_card(card_id: String) -> void:
-	selected_card_id = card_id
-	var card: Dictionary = _current_card()
-	selected_card_label.text = I18n.msgf("ui.encounter.selected", [
-		I18n.msg(String(card.get("type_key", ""))),
-		I18n.msg(String(card.get("summary_key", ""))),
-	])
-	_render_cards()
-	_render_intent_preview()
+func _play(index: int) -> void:
+	if animating or index < 0 or index >= choices.size(): return
+	var choice: Dictionary = choices[index]
+	boarding = RunState.encounter.id == "ferry" and choice.id == "extract"
+	_resolve(choice.id, choice.target)
 
+func _resolve(action_id: String, target_id: String) -> void:
+	if not RunState.submit_action(action_id, target_id, "none"): return
+	animating = true
+	_render()
+	get_tree().create_timer(0.45).timeout.connect(_finish_beat)
 
-func _resolve_current_card() -> void:
-	if selected_card_id.is_empty():
-		return
-	var result: Dictionary = EncounterResolver.resolve_encounter(
-		RunState.selected_node,
-		RunState.squad_members,
-		RunState.run_stats,
-		selected_card_id,
-		_current_shout_id()
-	)
-	RunState.finish_encounter(result)
-	if RunState.encounter_hand.is_empty():
-		RunState.prepare_encounter_hand()
-	selected_card_id = String(RunState.encounter_hand[0].get("id", "")) if not RunState.encounter_hand.is_empty() else ""
-	_render_all()
+func _finish_beat() -> void:
+	animating = false
+	if RunState.phase == "round_result": RunState.continue_encounter()
+	_open_turn()
 
+func _open_turn() -> void:
+	if RunState.phase == "player_action":
+		if RunState.encounter.actors[0].is_down:
+			_resolve("wait_rescue", "player")
+			return
+		if boarding:
+			_resolve("extract", "player")
+			return
+	_render()
 
-func _current_card() -> Dictionary:
-	for card in RunState.encounter_hand:
-		if String(card.get("id", "")) == selected_card_id:
-			return card
-	return {}
+func _leave() -> void:
+	if animating or RunState.phase != "node_result": return
+	RunState.continue_encounter()
+	if RunState.phase == "route": get_tree().change_scene_to_file(ROUTE_SCENE)
+	else: _render()
 
-
-func _current_shout_id() -> String:
-	var index: int = shout_option.selected
-	if index < 0 or index >= shout_ids.size():
-		return "none"
-	return shout_ids[index]
-
-
-func _intent_line(intents: Array, index: int) -> String:
-	if index >= intents.size():
-		return I18n.msg("ui.encounter.no_intent")
-	var intent: Dictionary = intents[index]
-	return I18n.msgf("ui.encounter.intent_line", [
-		String(intent.get("actor_name", "AI")),
-		String(intent.get("label", "Unknown")),
-		String(intent.get("reason", "unclear")),
-	])
-
-
-func _node_description(node: Dictionary) -> String:
-	var node_type: String = String(node.get("type", "Event"))
-	match node_type:
-		"Battle":
-			return I18n.msg("encounter.desc.battle")
-		"Search", "Intel", "Supply":
-			return I18n.msg("encounter.desc.resource")
-		"Evac":
-			return I18n.msg("encounter.desc.evac")
-		"Bond":
-			return I18n.msg("encounter.desc.bond")
-		_:
-			return I18n.msg("encounter.desc.default")
-
-
-func _join_tags(tags: Array) -> String:
-	if tags.is_empty():
-		return "-"
-	var parts: PackedStringArray = []
-	for tag in tags:
-		parts.append(I18n.msg(String(tag)))
-	return " / ".join(parts)
-
-
-func _actor_name(member: Dictionary) -> String:
-	return I18n.msg(String(member.get("name_key", "actor.player.name")))
-
-
-func _actor_role(member: Dictionary) -> String:
-	return I18n.msg(String(member.get("role_key", "actor.player.role")))
-
-
-func _type_label(type: String) -> String:
-	match type:
-		"Battle":
-			return I18n.msg("ui.type.battle")
-		"Search":
-			return I18n.msg("ui.type.search")
-		"Bond":
-			return I18n.msg("ui.type.bond")
-		"Story":
-			return I18n.msg("ui.type.story")
-		"Evac":
-			return I18n.msg("ui.type.evac")
-		"Supply":
-			return I18n.msg("ui.type.supply")
-		"Intel":
-			return I18n.msg("ui.type.intel")
-		_:
-			return I18n.msg("ui.type.route")
-
-
-func _level_label(level: String) -> String:
-	match level:
-		"Low":
-			return I18n.msg("ui.level.low")
-		"Mid":
-			return I18n.msg("ui.level.mid")
-		"High":
-			return I18n.msg("ui.level.high")
-		_:
-			return level
+func _restart(random_seed: int) -> void:
+	RunState.new_run(random_seed)
+	get_tree().change_scene_to_file(ROUTE_SCENE)

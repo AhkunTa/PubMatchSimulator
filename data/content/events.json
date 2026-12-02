@@ -1,0 +1,51 @@
+[
+  {
+    "id": "warehouse",
+    "type": "search",
+    "max_rounds": 4,
+    "loot": 100,
+    "enemy_pressure": 25,
+    "enemy_count": 2
+  },
+  {
+    "id": "crossfire",
+    "type": "battle",
+    "max_rounds": 5,
+    "loot": 50,
+    "enemy_pressure": 35,
+    "enemy_count": 3
+  },
+  {
+    "id": "rescue",
+    "type": "accident",
+    "max_rounds": 4,
+    "loot": 40,
+    "enemy_pressure": 15,
+    "enemy_count": 0
+  },
+  {
+    "id": "extraction",
+    "type": "evac",
+    "max_rounds": 5,
+    "loot": 20,
+    "enemy_pressure": 20,
+    "enemy_count": 3
+  },
+  {
+    "id": "ferry",
+    "type": "evac",
+    "max_rounds": 3,
+    "loot": 0,
+    "enemy_pressure": 0,
+    "enemy_count": 0
+  },
+  {
+    "id": "vault",
+    "type": "search",
+    "max_rounds": 4,
+    "loot": 140,
+    "enemy_pressure": 35,
+    "enemy_count": 3,
+    "search_bonus": 12
+  }
+]
